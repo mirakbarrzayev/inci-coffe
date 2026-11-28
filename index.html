@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xəzri &amp; Dəm — Specialty Coffee, Bonus Kart və Rezervasiya</title>
+  <meta name="description" content="Xəzri & Dəm — Xüsusi hazırlanmış kofelər, fərdiləşdirilən içkilər, Xəzri Club bonus sistemi və onlayn masa rezervasiyası." />
+  <meta property="og:title" content="Xəzri & Dəm — Specialty Coffee & Bonus Kart" />
+  <meta property="og:description" content="İçkini öz zövqünə uyğun seç, bonus xal topla və ya masanı indidən rezerv et." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%2314110F'/%3E%3Cpath d='M22 18c0-4 6-4 6-8M32 20c0-5 7-5 7-11M40 16c4 0 6-2 6-4' stroke='%23C8A96E' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 26h26v9a13 13 0 0 1-13 13h0a13 13 0 0 1-13-13V26z' stroke='%23F5EFE6' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M42 30h4a5.5 5.5 0 0 1 0 11h-4' stroke='%23F5EFE6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cline x1='14' y1='53' x2='44' y2='53' stroke='%23C8A96E' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo" aria-label="XƏZRİ DƏM Ana Səhifə">
+        <svg class="brand-logo-horizontal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="210" height="52" fill="none">
+          <path d="M20 15c0-4 5-4 5-8" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M29 17c0-5 6-5 6-11" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M37 14c4 0 5-2 5-4" stroke="#C8A96E" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M14 22h28v9a14 14 0 0 1-14 14h0a14 14 0 0 1-14-14V22z" stroke="#F5EFE6" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M42 26h4.5a6 6 0 0 1 0 12H42" stroke="#F5EFE6" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="12" y1="50" x2="44" y2="50" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
+          <line x1="58" y1="14" x2="58" y2="50" stroke="#C8A96E" stroke-width="1" opacity="0.45"/>
+          <text x="72" y="34" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" letter-spacing="3.5">XƏZRİ DƏM</text>
+          <text x="72" y="49" fill="#C8A96E" font-family="Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.2">BAKI • RESERVE ROAST</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Ana Səhifə</a>
+        <a href="#menu">Menyu</a>
+        <a href="#quiz">Kofe Testi</a>
+        <a href="#loyalty">Bonus Kart</a>
+        <a href="#reservation">Rezervasiya</a>
+        <a href="admin.html" class="admin-nav-link">⚙️ Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="openHistoryBtn" title="Sifariş Tarixçəsi">📜</button>
+        <button class="cart-btn" id="openCartBtn" aria-label="Səbəti aç">
+          🛒 Səbət <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">100% Specialty Arabica • Xəzri Club Bonus Aktivdir</span>
+        <h1>Xəzri &amp; Dəm — Hər fincanda əsl dəm və enerji</h1>
+        <p>
+          İçkinizi ölçü, bitki mənşəli süd və sirop seçimləri ilə öz zövqünüzə uyğun hazırlayın,
+          hər sifarişdən bonus xallar qazanın və ya rahat masanızı öncədən bron edin.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Menyunu Kəşf Et</a>
+          <a href="#reservation" class="btn btn-outline">Masa Rezerv Et</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>42+</strong><span>Xüsusi Resept</span></div>
+          <div><strong>10%</strong><span>Promo Endirim (XEZRI10)</span></div>
+          <div><strong>1 ₼ = 10x</strong><span>Bonus Xal Sistemi</span></div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Xəzri & Dəm Latte Art">
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <h2>Menyumuz</h2>
+        <p>İçkilərin üzərinə klikləyərək ölçü, süd növü və sirop seçə bilərsiniz</p>
+      </div>
+
+      <div class="menu-controls">
+        <div class="filter-buttons" id="filterButtons">
+          <button class="filter-btn active" data-category="all">Hamısı</button>
+          <button class="filter-btn" data-category="hot">İsti Qəhvələr</button>
+          <button class="filter-btn" data-category="cold">Soyuq Qəhvələr</button>
+          <button class="filter-btn" data-category="frappuccino">Frappuccino®</button>
+          <button class="filter-btn" data-category="tea">Çaylar &amp; Matcha</button>
+          <button class="filter-btn" data-category="refreshers">Refreshers &amp; Digər</button>
+          <button class="filter-btn" data-category="bakery">Un Məmulatları &amp; Şirniyyatlar</button>
+          <button class="filter-btn" data-category="breakfast">Səhər Yeməkləri &amp; Sendviçlər</button>
+          <button class="filter-btn" data-category="athome">Ev Üçün Qəhvə &amp; Aksesuarlar</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Axtar: Latte, Matcha, Kruasan..." />
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Coffee Quiz Section -->
+  <section class="quiz-section" id="quiz">
+    <div class="container">
+      <div class="quiz-box">
+        <div class="quiz-info">
+          <span class="badge">İnteraktiv Tövsiyə</span>
+          <h2>Hansı məhsul tam sənlikdir?</h2>
+          <p>4 qısa suala cavab verin, zövqünüzə və vaxtınıza uyğun içkini və ya qəlyanaltını tapaq, bir kliklə səbətə əlavə edək.</p>
+        </div>
+        <div class="quiz-card" id="quizContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loyalty / Bonus System -->
+  <section class="loyalty-section" id="loyalty">
+    <div class="container loyalty-grid">
+      <div class="loyalty-text">
+        <span class="badge">Xəzri Club</span>
+        <h2>Hər sifarişdə bonus topla, endirim qazan!</h2>
+        <p>
+          Xərclədiyiniz hər <strong>1.00 ₼ = 10 Bonus Xal</strong> qazandırır.
+          <strong>200 xala</strong> çatdıqda səbətdə <strong>5.00 ₼ endirim</strong> aktivləşir.
+        </p>
+        <ul class="about-list">
+          <li>✔ Brauzerdə avtomatik yadda saxlanılan rəqəmsal bonus kartı</li>
+          <li>✔ 200 xalda Gümüş Üzv, 500 xalda Qızıl Üzv statusu</li>
+          <li>✔ Promo-kod dəstəyi: <strong>XEZRI10</strong> (10% endirim)</li>
+        </ul>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-card-top">
+          <span class="brand-card-mark">
+            <svg class="brand-mini-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#14110F"/>
+              <path d="M22 18c0-4 6-4 6-8M32 20c0-5 7-5 7-11M40 16c4 0 6-2 6-4" stroke="#C8A96E" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M16 26h26v9a13 13 0 0 1-13 13h0a13 13 0 0 1-13-13V26z" stroke="#F5EFE6" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M42 30h4a5.5 5.5 0 0 1 0 11h-4" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="14" y1="53" x2="44" y2="53" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            XƏZRİ CLUB CARD
+          </span>
+          <span class="tier-badge" id="tierBadge">Bürünc Üzv</span>
+        </div>
+        <div class="bonus-points">
+          <h3 id="userPoints">0</h3>
+          <span>Bonus Xal</span>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-bar">
+            <div class="progress-fill" id="pointsProgress" style="width: 0%;"></div>
+          </div>
+          <small id="pointsHint">Endirim üçün daha 200 xal lazımdır</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Reservation Section -->
+  <section class="reservation-section" id="reservation">
+    <div class="container res-grid">
+      <div class="res-info">
+        <span class="badge">Öncədən Bron</span>
+        <h2>Masanızı İndidən Rezerv Edin</h2>
+        <p>İş görüşməsi, dərs və ya dostlarla söhbət üçün sizə uyğun masanı əvvəlcədən ayırın.</p>
+        <div class="zones">
+          <div class="zone-item">💻 <strong>Work Zone:</strong> Sürətli Wi-Fi və hər masada elektrik yuvası</div>
+          <div class="zone-item">🌿 <strong>Terras:</strong> Açıq hava və şəhər ab-havası</div>
+          <div class="zone-item">🛋️ <strong>Lounge:</strong> Rahat oturacaqlar və sakit atmosfer</div>
+        </div>
+      </div>
+
+      <form class="res-form" id="reservationForm">
+        <h3>Rezervasiya Formu</h3>
+        <div class="form-row">
+          <input type="text" id="resName" placeholder="Ad və Soyad" required />
+          <input type="tel" id="resPhone" placeholder="Telefon (+994...)" required />
+        </div>
+        <div class="form-row">
+          <input type="date" id="resDate" required />
+          <input type="time" id="resTime" required />
+        </div>
+        <div class="form-row">
+          <select id="resGuests">
+            <option value="1 nəfər">1 nəfər</option>
+            <option value="2 nəfər" selected>2 nəfər</option>
+            <option value="4 nəfər">4 nəfər</option>
+            <option value="6+ nəfər">6+ nəfər</option>
+          </select>
+          <select id="resZone">
+            <option value="Work Zone">Work Zone</option>
+            <option value="Lounge">Lounge</option>
+            <option value="Terras">Terras</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Masanı Təsdiqlə</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand-block">
+        <svg class="brand-emblem-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="180" height="180" fill="none" aria-label="XƏZRİ DƏM BAKI RESERVE Emblem">
+          <circle cx="120" cy="120" r="108" stroke="#C8A96E" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.65"/>
+          <circle cx="120" cy="120" r="98" stroke="#C8A96E" stroke-width="2"/>
+          <path d="M104 60c0-7 10-7 10-14" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M120 63c0-9 12-9 12-18" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M134 58c7 0 10-4 10-7" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M96 72h48v14a24 24 0 0 1-24 24h0a24 24 0 0 1-24-24V72z" stroke="#F5EFE6" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M144 78h7a8 8 0 0 1 0 16h-7" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M88 116h64" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="120" y="150" text-anchor="middle" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" letter-spacing="4">XƏZRİ DƏM</text>
+          <line x1="74" y1="162" x2="166" y2="162" stroke="#C8A96E" stroke-width="1.1" opacity="0.75"/>
+          <text x="120" y="180" text-anchor="middle" fill="#C8A96E" font-family="Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing="3.8">BAKI • RESERVE</text>
+        </svg>
+        <p>Specialty kofe, təzə desertlər və rahat atmosfer.</p>
+      </div>
+      <div>
+        <h4>Ünvan və İş Saatları</h4>
+        <p>📍 Ünvan: Təbriz küç., 98, Bakı 1001, Azərbaycan</p>
+        <p>🕒 Hər gün: 08:00 – 23:30</p>
+      </div>
+      <div>
+        <h4>Əlaqə</h4>
+        <p>📞 +994 51 588 12 50</p>
+        <p>📧 info@xezridem.az</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Xəzri &amp; Dəm. Bütün hüquqlar qorunur.</p>
+    </div>
+  </footer>
+
+  <!-- Customization Modal -->
+  <div class="modal-overlay" id="customModal">
+    <div class="modal-box">
+      <button class="close-modal" id="closeCustomModal" aria-label="Bağla">✕</button>
+      <div class="modal-product-header">
+        <img id="modalImg" src="" alt="Məhsul şəkli">
+        <div>
+          <h3 id="modalTitle">Məhsul Adı</h3>
+          <p id="modalDesc" class="muted-text"></p>
+        </div>
+      </div>
+
+      <div id="drinkOptions">
+        <div class="option-group">
+          <label>Ölçü seçin:</label>
+          <div class="option-pills" id="sizeOptions">
+            <button type="button" class="pill active" data-price="0" data-val="S (250ml)">S (250ml)</button>
+            <button type="button" class="pill" data-price="1.00" data-val="M (350ml)">M (+1.00 ₼)</button>
+            <button type="button" class="pill" data-price="2.00" data-val="L (450ml)">L (+2.00 ₼)</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label>Süd növü:</label>
+          <div class="option-pills" id="milkOptions">
+            <button type="button" class="pill active" data-price="0" data-val="Adi süd">Adi süd</button>
+            <button type="button" class="pill" data-price="1.00" data-val="Laktozasız">Laktozasız (+1.00 ₼)</button>
+            <button type="button" class="pill" data-price="1.50" data-val="Badam südü">Badam (+1.50 ₼)</button>
+            <button type="button" class="pill" data-price="1.50" data-val="Yulaf südü">Yulaf (+1.50 ₼)</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label>Əlavə Sirop:</label>
+          <div class="option-pills" id="syrupOptions">
+            <button type="button" class="pill active" data-price="0" data-val="Siropsuz">Siropsuz</button>
+            <button type="button" class="pill" data-price="0.80" data-val="Karamel">Karamel (+0.80 ₼)</button>
+            <button type="button" class="pill" data-price="0.80" data-val="Vanil">Vanil (+0.80 ₼)</button>
+            <button type="button" class="pill" data-price="0.80" data-val="Fındıq">Fındıq (+0.80 ₼)</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="confirmCustomBtn">
+        Səbətə Əlavə Et — <span id="modalTotalPrice">0.00 ₼</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal-box">
+      <button class="close-modal" id="closeHistoryModal" aria-label="Bağla">✕</button>
+      <h3>📜 Sifariş Tarixçəniz və Status</h3>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Səbət Paneli -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Səbətiniz</h3>
+      <button class="close-cart" id="closeCartBtn" aria-label="Səbəti bağla">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo-kod (məs: XEZRI10)" />
+        <button type="button" id="applyPromoBtn" class="btn-small">Tətbiq et</button>
+      </div>
+
+      <label class="bonus-redeem" id="redeemBox" style="display:none;">
+        <input type="checkbox" id="useBonusCheck">
+        <span>200 xal istifadə et (-5.00 ₼ endirim)</span>
+      </label>
+
+      <div class="price-breakdown">
+        <div class="row"><span>Ara cəm:</span><span id="subTotal">0.00 ₼</span></div>
+        <div class="row discount-row"><span>Endirim:</span><span id="discountAmount">-0.00 ₼</span></div>
+        <div class="row total-row"><span>Yekun məbləğ:</span><strong id="cartTotal">0.00 ₼</strong></div>
+      </div>
+
+      <div class="delivery-toggle">
+        <label><input type="radio" name="orderType" value="Özün götür" checked> Özün götür</label>
+        <label><input type="radio" name="orderType" value="Çatdırılma"> Çatdırılma</label>
+      </div>
+
+      <input type="text" id="customerName" placeholder="Adınız" required />
+      <input type="tel" id="customerPhone" placeholder="Telefon (+994...)" required />
+      <input type="text" id="customerAddress" placeholder="Ünvan (çatdırılma seçilibsə)" />
+
+      <button type="submit" class="btn btn-primary btn-full">Sifarişi Təsdiqlə</button>
+    </form>
+  </aside>
+
+  <!-- Toast Bildiriş -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

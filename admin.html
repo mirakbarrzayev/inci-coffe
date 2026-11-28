@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xəzri &amp; Dəm — Admin İdarəetmə Paneli</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Login Ekranı -->
+  <div id="adminLoginScreen" class="admin-login-wrapper">
+    <form class="admin-login-card" id="adminLoginForm">
+      <h2>☕ Xəzri &amp; <span>Admin</span></h2>
+      <p class="muted-text">İdarəetmə panelinə daxil olmaq üçün parolu yazın</p>
+      <input type="password" id="adminPasswordInput" placeholder="Parol (varsayılan: admin123)" required />
+      <button type="submit" class="btn btn-primary btn-full">Daxil Ol</button>
+      <a href="index.html" class="muted-text" style="display:block; margin-top:14px; font-size:0.85rem;">← Əsas sayta qayıt</a>
+    </form>
+  </div>
+
+  <!-- Əsas Admin Dashboard -->
+  <div id="adminDashboard" style="display:none;">
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="admin.html" class="logo">☕ Xəzri &amp; <span>Admin</span></a>
+        <div class="nav-actions">
+          <a href="index.html" class="btn btn-outline" style="padding:8px 16px; font-size:0.85rem;">🌐 Sayta Bax</a>
+          <button id="adminLogoutBtn" class="btn-small">Çıxış</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+      <!-- Statistika Kartları -->
+      <div class="admin-stats-grid">
+        <div class="stat-box">
+          <span>Ümumi Gəlir</span>
+          <h3 id="statRevenue">0.00 ₼</h3>
+        </div>
+        <div class="stat-box">
+          <span>Sifariş Sayı</span>
+          <h3 id="statOrdersCount">0</h3>
+        </div>
+        <div class="stat-box">
+          <span>Masa Rezervasiyaları</span>
+          <h3 id="statResCount">0</h3>
+        </div>
+        <div class="stat-box">
+          <span>Aktiv Menyu Məhsulu</span>
+          <h3 id="statMenuCount">0</h3>
+        </div>
+      </div>
+
+      <!-- Tab Düymələri -->
+      <div class="admin-tabs">
+        <button class="filter-btn active" onclick="switchAdminTab('orders', this)">📦 Sifarişlər</button>
+        <button class="filter-btn" onclick="switchAdminTab('reservations', this)">📅 Rezervasiyalar</button>
+        <button class="filter-btn" onclick="switchAdminTab('menu', this)">☕ Menyu İdarəetməsi</button>
+      </div>
+
+      <!-- Ehtiyat Nüsxə və Sıfırlama -->
+      <div class="admin-tools-bar">
+        <button type="button" class="btn-small" onclick="exportAdminData()">⬇️ Məlumatları Yüklə (JSON)</button>
+        <button type="button" class="btn-small" style="color:#f87171;" onclick="resetAllAdminData()">🗑️ Bütün Datanı Sıfırla</button>
+      </div>
+
+      <!-- 1. Sifarişlər Bölməsi -->
+      <section id="tab-orders" class="admin-section">
+        <div id="adminOrdersList" class="admin-grid"></div>
+      </section>
+
+      <!-- 2. Rezervasiyalar Bölməsi -->
+      <section id="tab-reservations" class="admin-section" style="display:none;">
+        <div id="adminResList" class="admin-grid"></div>
+      </section>
+
+      <!-- 3. Menyu İdarəetməsi Bölməsi -->
+      <section id="tab-menu" class="admin-section" style="display:none;">
+        <div class="admin-menu-layout">
+          <form class="res-form" id="addProductForm">
+            <h3>+ Yeni Məhsul Əlavə Et</h3>
+            <input type="text" id="prodName" placeholder="Məhsulun adı (məs: Mocha)" required />
+            <div class="form-row">
+              <select id="prodCategory">
+                <option value="hot">İsti Kofelər</option>
+                <option value="cold">Soyuq İçkilər</option>
+                <option value="tea">Çay &amp; Matcha</option>
+                <option value="dessert">Desert &amp; Yemək</option>
+              </select>
+              <select id="prodType">
+                <option value="drink">İçki (Ölçü/Süd seçimi ilə)</option>
+                <option value="food">Yemək / Desert</option>
+              </select>
+            </div>
+            <input type="number" step="0.10" min="0.50" id="prodPrice" placeholder="Qiymət (₼)" required />
+            <input type="url" id="prodImg" placeholder="Şəkil URL (boş qalsa standart şəkil qoyulacaq)" />
+            <input type="text" id="prodDesc" placeholder="Qısa tərkib təsviri" required />
+            <button type="submit" class="btn btn-primary btn-full">Menyuya Əlavə Et</button>
+          </form>
+
+          <div id="adminMenuList" class="admin-menu-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ADMIN_PASS = "admin123";
+    const loginScreen = document.getElementById("adminLoginScreen");
+    const dashboard = document.getElementById("adminDashboard");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    if (sessionStorage.getItem("xezri_admin_auth") === "true") {
+      loginScreen.style.display = "none";
+      dashboard.style.display = "block";
+      initAdmin();
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("adminPasswordInput").value;
+      if (val === ADMIN_PASS) {
+        sessionStorage.setItem("xezri_admin_auth", "true");
+        loginScreen.style.display = "none";
+        dashboard.style.display = "block";
+        initAdmin();
+      } else {
+        showToast("❌ Yanlış parol!");
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("xezri_admin_auth");
+      location.reload();
+    });
+
+    function switchAdminTab(tabName, btn) {
+      document.querySelectorAll(".admin-tabs .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".admin-section").forEach(sec => sec.style.display = "none");
+      document.getElementById(`tab-${tabName}`).style.display = "block";
+    }
+
+    function getOrders() { return JSON.parse(localStorage.getItem("xezri_history")) || []; }
+    function getReservations() { return JSON.parse(localStorage.getItem("xezri_reservations")) || []; }
+    function getMenu() { return JSON.parse(localStorage.getItem("xezri_menu")) || []; }
+
+    function initAdmin() {
+      renderStats();
+      renderAdminOrders();
+      renderAdminReservations();
+      renderAdminMenu();
+    }
+
+    function renderStats() {
+      const orders = getOrders();
+      const res = getReservations();
+      const menu = getMenu();
+      const revenue = orders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
+
+      document.getElementById("statRevenue").textContent = `${revenue.toFixed(2)} ₼`;
+      document.getElementById("statOrdersCount").textContent = orders.length;
+      document.getElementById("statResCount").textContent = res.length;
+      document.getElementById("statMenuCount").textContent = menu.length;
+    }
+
+    function renderAdminOrders() {
+      const orders = getOrders();
+      const container = document.getElementById("adminOrdersList");
+      if (!orders.length) {
+        container.innerHTML = `<p class="muted-text">Hələ ki, sifariş daxil olmayıb.</p>`;
+        return;
+      }
+
+      container.innerHTML = orders.map((o, index) => `
+        <div class="admin-card">
+          <div class="admin-card-top">
+            <strong>Sifariş #${o.id}</strong>
+            <span class="status-badge">${o.status || 'Gözləyir'}</span>
+          </div>
+          <p class="muted-text" style="font-size:0.8rem;">${o.date}</p>
+          <p style="margin:8px 0;"><strong>Müştəri:</strong> ${o.customer || 'Müştəri'} (${o.phone || '-'})</p>
+          <p style="font-size:0.88rem; color:var(--accent);"><strong>Növ:</strong> ${o.type} ${o.address ? '— ' + o.address : ''}</p>
+          <div class="admin-items-box">${o.items}</div>
+          <div class="admin-card-footer">
+            <strong>Yekun: ${o.total}</strong>
+            <select onchange="updateOrderStatus(${index}, this.value)" class="status-select">
+              <option value="Gözləyir" ${o.status === 'Gözləyir' ? 'selected' : ''}>Gözləyir</option>
+              <option value="Hazırlanır" ${o.status === 'Hazırlanır' ? 'selected' : ''}>Hazırlanır</option>
+              <option value="Hazırdır" ${o.status === 'Hazırdır' ? 'selected' : ''}>Hazırdır</option>
+              <option value="Tamamlandı" ${o.status === 'Tamamlandı' ? 'selected' : ''}>Tamamlandı</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateOrderStatus(index, newStatus) {
+      const orders = getOrders();
+      orders[index].status = newStatus;
+      localStorage.setItem("xezri_history", JSON.stringify(orders));
+      renderAdminOrders();
+      showToast(`✔ Sifariş #${orders[index].id} statusu: ${newStatus}`);
+    }
+
+    function renderAdminReservations() {
+      const list = getReservations();
+      const container = document.getElementById("adminResList");
+      if (!list.length) {
+        container.innerHTML = `<p class="muted-text">Aktiv masa rezervasiyası yoxdur.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((r, idx) => `
+        <div class="admin-card">
+          <div class="admin-card-top">
+            <strong>${r.name}</strong>
+            <span class="badge" style="margin:0;">${r.zone}</span>
+          </div>
+          <p style="margin-top:8px;">📞 ${r.phone}</p>
+          <p>📅 <strong>${r.date}</strong> — 🕒 <strong>${r.time}</strong></p>
+          <p>👥 Qonaq sayı: ${r.guests}</p>
+          <button onclick="deleteReservation(${idx})" class="btn-small" style="margin-top:12px; color:#f87171;">Rezervasiyanı Sil</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteReservation(idx) {
+      const list = getReservations();
+      list.splice(idx, 1);
+      localStorage.setItem("xezri_reservations", JSON.stringify(list));
+      renderAdminReservations();
+      renderStats();
+      showToast("🗑️ Rezervasiya silindi");
+    }
+
+    function renderAdminMenu() {
+      const menu = getMenu();
+      const container = document.getElementById("adminMenuList");
+      container.innerHTML = menu.map(item => `
+        <div class="admin-menu-row">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="${item.img}" alt="${item.name}">
+            <div>
+              <strong>${item.name}</strong>
+              <div class="muted-text" style="font-size:0.8rem;">${item.category.toUpperCase()} • ${item.desc}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" onchange="updateProductPrice(${item.id}, this.value)" class="price-edit-input" />
+            <button onclick="deleteProduct(${item.id})" class="btn-small" style="color:#f87171;">Sil</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const menu = getMenu();
+      const newProd = {
+        id: Date.now(),
+        name: document.getElementById("prodName").value.trim(),
+        category: document.getElementById("prodCategory").value,
+        type: document.getElementById("prodType").value,
+        price: parseFloat(document.getElementById("prodPrice").value),
+        img: document.getElementById("prodImg").value.trim() || "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
+        desc: document.getElementById("prodDesc").value.trim()
+      };
+      menu.push(newProd);
+      localStorage.setItem("xezri_menu", JSON.stringify(menu));
+      e.target.reset();
+      renderAdminMenu();
+      renderStats();
+      showToast(`✔ "${newProd.name}" menyuya əlavə olundu!`);
+    });
+
+    function updateProductPrice(id, newPrice) {
+      const menu = getMenu();
+      const item = menu.find(p => p.id === id);
+      const parsed = parseFloat(newPrice);
+      if (item && !isNaN(parsed) && parsed > 0) {
+        item.price = parsed;
+        localStorage.setItem("xezri_menu", JSON.stringify(menu));
+        showToast(`✔ ${item.name} qiyməti yeniləndi: ${item.price.toFixed(2)} ₼`);
+      }
+    }
+
+    function deleteProduct(id) {
+      let menu = getMenu();
+      menu = menu.filter(p => p.id !== id);
+      localStorage.setItem("xezri_menu", JSON.stringify(menu));
+      renderAdminMenu();
+      renderStats();
+      showToast("🗑️ Məhsul menyudan silindi");
+    }
+
+    function exportAdminData() {
+      const backup = {
+        brand: "Xəzri & Dəm",
+        exportedAt: new Date().toISOString(),
+        orders: getOrders(),
+        reservations: getReservations(),
+        menu: getMenu()
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `xezri-dem-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("⬇️ Məlumatlar JSON faylı kimi yükləndi");
+    }
+
+    function resetAllAdminData() {
+      if (!confirm("Bütün sifariş, rezervasiya və menyu dəyişiklikləri silinsin?")) return;
+      localStorage.removeItem("xezri_history");
+      localStorage.removeItem("xezri_reservations");
+      localStorage.removeItem("xezri_menu");
+      localStorage.removeItem("xezri_points");
+      showToast("🗑️ Bütün lokal məlumatlar sıfırlandı");
+      initAdmin();
+    }
+
+    window.addEventListener("storage", initAdmin);
+  </script>
+</body>
+</html>
