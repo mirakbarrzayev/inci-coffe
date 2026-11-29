@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xəzri &amp; Dəm — Admin İdarəetmə Paneli</title>
+  <title>İnci Coffe — Admin İdarəetmə Paneli</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%2314110F'/%3E%3Ccircle cx='30' cy='34' r='13' stroke='%23F5EFE6' stroke-width='2.4'/%3E%3Ccircle cx='33' cy='31' r='4' fill='%23C8A96E'/%3E%3Cpath d='M43 30h4.5a5.5 5.5 0 0 1 0 11H43' stroke='%23F5EFE6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -12,9 +13,17 @@
   <!-- Login Ekranı -->
   <div id="adminLoginScreen" class="admin-login-wrapper">
     <form class="admin-login-card" id="adminLoginForm">
-      <h2>☕ Xəzri &amp; <span>Admin</span></h2>
+      <h2 class="card-title-with-icon" style="justify-content:center;">
+        <svg class="brand-mini-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#14110F"/>
+          <circle cx="30" cy="34" r="13" stroke="#F5EFE6" stroke-width="2.4"/>
+          <circle cx="33" cy="31" r="4" fill="#C8A96E"/>
+          <path d="M43 30h4.5a5.5 5.5 0 0 1 0 11H43" stroke="#F5EFE6" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>İnci Coffe <span>Admin</span></span>
+      </h2>
       <p class="muted-text">İdarəetmə panelinə daxil olmaq üçün parolu yazın</p>
-      <input type="password" id="adminPasswordInput" placeholder="Parol (Parolu daxil edin )" required />
+      <input type="password" id="adminPasswordInput" placeholder="Parolu daxil edin" required />
       <button type="submit" class="btn btn-primary btn-full">Daxil Ol</button>
       <a href="index.html" class="muted-text" style="display:block; margin-top:14px; font-size:0.85rem;">← Əsas sayta qayıt</a>
     </form>
@@ -24,7 +33,17 @@
   <div id="adminDashboard" style="display:none;">
     <header class="navbar">
       <div class="container nav-content">
-        <a href="admin.html" class="logo">☕ Xəzri &amp; <span>Admin</span></a>
+        <a href="admin.html" class="logo">
+          <span class="card-title-with-icon">
+            <svg class="brand-mini-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#14110F"/>
+              <circle cx="30" cy="34" r="13" stroke="#F5EFE6" stroke-width="2.4"/>
+              <circle cx="33" cy="31" r="4" fill="#C8A96E"/>
+              <path d="M43 30h4.5a5.5 5.5 0 0 1 0 11H43" stroke="#F5EFE6" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span>İnci Coffe <strong style="color:var(--accent);">Admin</strong></span>
+          </span>
+        </a>
         <div class="nav-actions">
           <a href="index.html" class="btn btn-outline" style="padding:8px 16px; font-size:0.85rem;">🌐 Sayta Bax</a>
           <button id="adminLogoutBtn" class="btn-small">Çıxış</button>
@@ -81,17 +100,22 @@
         <div class="admin-menu-layout">
           <form class="res-form" id="addProductForm">
             <h3>+ Yeni Məhsul Əlavə Et</h3>
-            <input type="text" id="prodName" placeholder="Məhsulun adı (məs: Mocha)" required />
+            <input type="text" id="prodName" placeholder="Məhsulun adı (məs: Bamiyyə, Hazelnut Latte)" required />
             <div class="form-row">
               <select id="prodCategory">
-                <option value="hot">İsti Kofelər</option>
-                <option value="cold">Soyuq İçkilər</option>
-                <option value="tea">Çay &amp; Matcha</option>
-                <option value="dessert">Desert &amp; Yemək</option>
+                <option value="hot">İsti Qəhvələr</option>
+                <option value="cold">Soyuq Qəhvələr</option>
+                <option value="frappuccino">Frappuccino®</option>
+                <option value="tea">Çaylar &amp; Matcha</option>
+                <option value="refreshers">Refreshers &amp; Digər</option>
+                <option value="national">Milli Şirniyyatlar</option>
+                <option value="bakery">Un Məmulatları &amp; Şirniyyatlar</option>
+                <option value="breakfast">Səhər Yeməkləri &amp; Sendviçlər</option>
+                <option value="athome">Ev Üçün Qəhvə &amp; Aksesuarlar</option>
               </select>
               <select id="prodType">
                 <option value="drink">İçki (Ölçü/Süd seçimi ilə)</option>
-                <option value="food">Yemək / Desert</option>
+                <option value="food">Şirniyyat / Yemək / Ev Məhsulu</option>
               </select>
             </div>
             <input type="number" step="0.10" min="0.50" id="prodPrice" placeholder="Qiymət (₼)" required />
@@ -109,18 +133,20 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const ADMIN_PASS = "Mirekber2006";
+    const ADMIN_PASS = "Miri2006";
+    const ADMIN_MENU_KEY = "inci_menu_v4";
     const loginScreen = document.getElementById("adminLoginScreen");
     const dashboard = document.getElementById("adminDashboard");
+    let knownOrderCount = null;
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 3000);
+      setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
-    if (sessionStorage.getItem("xezri_admin_auth") === "true") {
+    if (sessionStorage.getItem("inci_admin_auth") === "true") {
       loginScreen.style.display = "none";
       dashboard.style.display = "block";
       initAdmin();
@@ -130,7 +156,7 @@
       e.preventDefault();
       const val = document.getElementById("adminPasswordInput").value;
       if (val === ADMIN_PASS) {
-        sessionStorage.setItem("xezri_admin_auth", "true");
+        sessionStorage.setItem("inci_admin_auth", "true");
         loginScreen.style.display = "none";
         dashboard.style.display = "block";
         initAdmin();
@@ -140,7 +166,7 @@
     });
 
     document.getElementById("adminLogoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("xezri_admin_auth");
+      sessionStorage.removeItem("inci_admin_auth");
       location.reload();
     });
 
@@ -151,11 +177,23 @@
       document.getElementById(`tab-${tabName}`).style.display = "block";
     }
 
-    function getOrders() { return JSON.parse(localStorage.getItem("xezri_history")) || []; }
-    function getReservations() { return JSON.parse(localStorage.getItem("xezri_reservations")) || []; }
-    function getMenu() { return JSON.parse(localStorage.getItem("xezri_menu")) || []; }
+    function getOrders() {
+      return JSON.parse(localStorage.getItem("inci_history")) || [];
+    }
+    function getReservations() {
+      return JSON.parse(localStorage.getItem("inci_coffe_reservations_v1")) || [];
+    }
+    function getMenu() {
+      return JSON.parse(localStorage.getItem(ADMIN_MENU_KEY)) || [];
+    }
 
     function initAdmin() {
+      const orders = getOrders();
+      if (knownOrderCount !== null && orders.length > knownOrderCount) {
+        showToast(`🔔 Yeni İnci Coffe sifarişi daxil oldu: ${orders[0].id}`);
+      }
+      knownOrderCount = orders.length;
+
       renderStats();
       renderAdminOrders();
       renderAdminReservations();
@@ -185,19 +223,20 @@
       container.innerHTML = orders.map((o, index) => `
         <div class="admin-card">
           <div class="admin-card-top">
-            <strong>Sifariş #${o.id}</strong>
-            <span class="status-badge">${o.status || 'Gözləyir'}</span>
+            <strong>Sifariş ${o.id}</strong>
+            <span class="status-badge">${o.status || 'Təsdiqləndi'}</span>
           </div>
           <p class="muted-text" style="font-size:0.8rem;">${o.date}</p>
           <p style="margin:8px 0;"><strong>Müştəri:</strong> ${o.customer || 'Müştəri'} (${o.phone || '-'})</p>
           <p style="font-size:0.88rem; color:var(--accent);"><strong>Növ:</strong> ${o.type} ${o.address ? '— ' + o.address : ''}</p>
           <div class="admin-items-box">${o.items}</div>
+          ${o.dailyMessage ? `<p class="muted-text" style="font-size:0.82rem; margin-bottom:8px;">💌 ${o.dailyMessage}</p>` : ""}
           <div class="admin-card-footer">
             <strong>Yekun: ${o.total}</strong>
             <select onchange="updateOrderStatus(${index}, this.value)" class="status-select">
-              <option value="Gözləyir" ${o.status === 'Gözləyir' ? 'selected' : ''}>Gözləyir</option>
+              <option value="Təsdiqləndi" ${o.status === 'Təsdiqləndi' ? 'selected' : ''}>Təsdiqləndi</option>
               <option value="Hazırlanır" ${o.status === 'Hazırlanır' ? 'selected' : ''}>Hazırlanır</option>
-              <option value="Hazırdır" ${o.status === 'Hazırdır' ? 'selected' : ''}>Hazırdır</option>
+              <option value="Kuryer yoldadır" ${o.status === 'Kuryer yoldadır' ? 'selected' : ''}>Kuryer yoldadır</option>
               <option value="Tamamlandı" ${o.status === 'Tamamlandı' ? 'selected' : ''}>Tamamlandı</option>
             </select>
           </div>
@@ -208,9 +247,9 @@
     function updateOrderStatus(index, newStatus) {
       const orders = getOrders();
       orders[index].status = newStatus;
-      localStorage.setItem("xezri_history", JSON.stringify(orders));
+      localStorage.setItem("inci_history", JSON.stringify(orders));
       renderAdminOrders();
-      showToast(`✔ Sifariş #${orders[index].id} statusu: ${newStatus}`);
+      showToast(`✔ Sifariş ${orders[index].id} statusu: ${newStatus}`);
     }
 
     function renderAdminReservations() {
@@ -225,11 +264,11 @@
         <div class="admin-card">
           <div class="admin-card-top">
             <strong>${r.name}</strong>
-            <span class="badge" style="margin:0;">${r.zone}</span>
+            <span class="badge" style="margin:0;">${r.tableLabel ? `${r.tableLabel} (${r.seats} nəf.)` : (r.zone || 'Masa')}</span>
           </div>
           <p style="margin-top:8px;">📞 ${r.phone}</p>
           <p>📅 <strong>${r.date}</strong> — 🕒 <strong>${r.time}</strong></p>
-          <p>👥 Qonaq sayı: ${r.guests}</p>
+          ${r.guests ? `<p>👥 Qonaq sayı: ${r.guests}</p>` : ""}
           <button onclick="deleteReservation(${idx})" class="btn-small" style="margin-top:12px; color:#f87171;">Rezervasiyanı Sil</button>
         </div>
       `).join("");
@@ -238,7 +277,7 @@
     function deleteReservation(idx) {
       const list = getReservations();
       list.splice(idx, 1);
-      localStorage.setItem("xezri_reservations", JSON.stringify(list));
+      localStorage.setItem("inci_coffe_reservations_v1", JSON.stringify(list));
       renderAdminReservations();
       renderStats();
       showToast("🗑️ Rezervasiya silindi");
@@ -273,15 +312,16 @@
         category: document.getElementById("prodCategory").value,
         type: document.getElementById("prodType").value,
         price: parseFloat(document.getElementById("prodPrice").value),
+        rating: "5.0 ★",
         img: document.getElementById("prodImg").value.trim() || "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
         desc: document.getElementById("prodDesc").value.trim()
       };
       menu.push(newProd);
-      localStorage.setItem("xezri_menu", JSON.stringify(menu));
+      localStorage.setItem(ADMIN_MENU_KEY, JSON.stringify(menu));
       e.target.reset();
       renderAdminMenu();
       renderStats();
-      showToast(`✔ "${newProd.name}" menyuya əlavə olundu!`);
+      showToast(`✔ "${newProd.name}" İnci Coffe menyusuna əlavə olundu!`);
     });
 
     function updateProductPrice(id, newPrice) {
@@ -290,7 +330,7 @@
       const parsed = parseFloat(newPrice);
       if (item && !isNaN(parsed) && parsed > 0) {
         item.price = parsed;
-        localStorage.setItem("xezri_menu", JSON.stringify(menu));
+        localStorage.setItem(ADMIN_MENU_KEY, JSON.stringify(menu));
         showToast(`✔ ${item.name} qiyməti yeniləndi: ${item.price.toFixed(2)} ₼`);
       }
     }
@@ -298,7 +338,7 @@
     function deleteProduct(id) {
       let menu = getMenu();
       menu = menu.filter(p => p.id !== id);
-      localStorage.setItem("xezri_menu", JSON.stringify(menu));
+      localStorage.setItem(ADMIN_MENU_KEY, JSON.stringify(menu));
       renderAdminMenu();
       renderStats();
       showToast("🗑️ Məhsul menyudan silindi");
@@ -306,7 +346,7 @@
 
     function exportAdminData() {
       const backup = {
-        brand: "Xəzri & Dəm",
+        brand: "İnci Coffe",
         exportedAt: new Date().toISOString(),
         orders: getOrders(),
         reservations: getReservations(),
@@ -316,18 +356,19 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `xezri-dem-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `inci-coffe-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("⬇️ Məlumatlar JSON faylı kimi yükləndi");
     }
 
     function resetAllAdminData() {
-      if (!confirm("Bütün sifariş, rezervasiya və menyu dəyişiklikləri silinsin?")) return;
-      localStorage.removeItem("xezri_history");
-      localStorage.removeItem("xezri_reservations");
-      localStorage.removeItem("xezri_menu");
-      localStorage.removeItem("xezri_points");
+      if (!confirm("Bütün İnci Coffe sifariş, rezervasiya və menyu dəyişiklikləri silinsin?")) return;
+      localStorage.removeItem("inci_history");
+      localStorage.removeItem("inci_coffe_reservations_v1");
+      localStorage.removeItem(ADMIN_MENU_KEY);
+      localStorage.removeItem("inci_points");
+      localStorage.removeItem("inci_cart");
       showToast("🗑️ Bütün lokal məlumatlar sıfırlandı");
       initAdmin();
     }

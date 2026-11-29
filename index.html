@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xəzri &amp; Dəm — Specialty Coffee, Bonus Kart və Rezervasiya</title>
-  <meta name="description" content="Xəzri & Dəm — Xüsusi hazırlanmış kofelər, fərdiləşdirilən içkilər, Xəzri Club bonus sistemi və onlayn masa rezervasiyası." />
-  <meta property="og:title" content="Xəzri & Dəm — Specialty Coffee & Bonus Kart" />
-  <meta property="og:description" content="İçkini öz zövqünə uyğun seç, bonus xal topla və ya masanı indidən rezerv et." />
+  <title>İnci Coffe — Specialty Coffee, Milli Şirniyyat, Bonus Kart və Rezervasiya</title>
+  <meta name="description" content="İnci Coffe — Xüsusi hazırlanmış kofelər, milli şirniyyatlar, fərdiləşdirilən içkilər, İnci Club bonus sistemi və onlayn masa rezervasiyası." />
+  <meta property="og:title" content="İnci Coffe — Specialty Coffee &amp; Bonus Kart" />
+  <meta property="og:description" content="İçkini öz zövqünə uyğun seç, milli şirniyyatların dadına bax, bonus xal topla və ya masanı indidən rezerv et." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%2314110F'/%3E%3Cpath d='M22 18c0-4 6-4 6-8M32 20c0-5 7-5 7-11M40 16c4 0 6-2 6-4' stroke='%23C8A96E' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 26h26v9a13 13 0 0 1-13 13h0a13 13 0 0 1-13-13V26z' stroke='%23F5EFE6' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M42 30h4a5.5 5.5 0 0 1 0 11h-4' stroke='%23F5EFE6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cline x1='14' y1='53' x2='44' y2='53' stroke='%23C8A96E' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%2314110F'/%3E%3Ccircle cx='30' cy='34' r='13' stroke='%23F5EFE6' stroke-width='2.4'/%3E%3Ccircle cx='33' cy='31' r='4' fill='%23C8A96E'/%3E%3Cpath d='M43 30h4.5a5.5 5.5 0 0 1 0 11H43' stroke='%23F5EFE6' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M24 14c0-4 6-4 6-8M34 15c0-4 6-4 6-8' stroke='%23C8A96E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,16 +21,16 @@
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#home" class="logo" aria-label="XƏZRİ DƏM Ana Səhifə">
-        <svg class="brand-logo-horizontal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="210" height="52" fill="none">
+      <a href="#home" class="logo" aria-label="İNCİ COFFE Ana Səhifə">
+        <svg class="brand-logo-horizontal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 64" width="215" height="52" fill="none">
           <path d="M20 15c0-4 5-4 5-8" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
           <path d="M29 17c0-5 6-5 6-11" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
-          <path d="M37 14c4 0 5-2 5-4" stroke="#C8A96E" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M14 22h28v9a14 14 0 0 1-14 14h0a14 14 0 0 1-14-14V22z" stroke="#F5EFE6" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="28" cy="33" r="4.5" fill="#C8A96E"/>
           <path d="M42 26h4.5a6 6 0 0 1 0 12H42" stroke="#F5EFE6" stroke-width="2.2" stroke-linecap="round"/>
           <line x1="12" y1="50" x2="44" y2="50" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
           <line x1="58" y1="14" x2="58" y2="50" stroke="#C8A96E" stroke-width="1" opacity="0.45"/>
-          <text x="72" y="34" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" letter-spacing="3.5">XƏZRİ DƏM</text>
+          <text x="72" y="34" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" letter-spacing="3.5">İNCİ COFFE</text>
           <text x="72" y="49" fill="#C8A96E" font-family="Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.2">BAKI • RESERVE ROAST</text>
         </svg>
       </a>
@@ -40,6 +41,8 @@
         <a href="#quiz">Kofe Testi</a>
         <a href="#loyalty">Bonus Kart</a>
         <a href="#reservation">Rezervasiya</a>
+        <a href="#courier-tracker">Kuryer</a>
+        <a href="#faq">FAQ</a>
         <a href="admin.html" class="admin-nav-link">⚙️ Admin</a>
       </nav>
 
@@ -57,25 +60,25 @@
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="badge">100% Specialty Arabica • Xəzri Club Bonus Aktivdir</span>
-        <h1>Xəzri &amp; Dəm — Hər fincanda əsl dəm və enerji</h1>
+        <span class="badge">100% Specialty Arabica • Milli Şirniyyatlar • İnci Club Aktivdir</span>
+        <h1>İnci Coffe — Hər fincanda inci kimi təravət</h1>
         <p>
-          İçkinizi ölçü, bitki mənşəli süd və sirop seçimləri ilə öz zövqünüzə uyğun hazırlayın,
-          hər sifarişdən bonus xallar qazanın və ya rahat masanızı öncədən bron edin.
+          İçkinizi ölçü, süd və sirop seçimləri ilə öz zövqünüzə uyğun hazırlayın, təzə milli şirniyyatlarımızın
+          dadına baxın, hər sifarişdən bonus xallar qazanın və ya masanızı öncədən bron edin.
         </p>
         <div class="hero-actions">
           <a href="#menu" class="btn btn-primary">Menyunu Kəşf Et</a>
           <a href="#reservation" class="btn btn-outline">Masa Rezerv Et</a>
         </div>
         <div class="hero-stats">
-          <div><strong>42+</strong><span>Xüsusi Resept</span></div>
-          <div><strong>10%</strong><span>Promo Endirim (XEZRI10)</span></div>
-          <div><strong>1 ₼ = 10x</strong><span>Bonus Xal Sistemi</span></div>
+          <div><strong>4.9 ★</strong><span>Orta Reytinq (340+)</span></div>
+          <div><strong>10%</strong><span>Promo Endirim (INCI10)</span></div>
+          <div><strong>25 ₼+</strong><span>Pulsuz Çatdırılma</span></div>
         </div>
       </div>
 
       <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Xəzri & Dəm Latte Art">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="İnci Coffe Latte Art">
       </div>
     </div>
   </section>
@@ -85,7 +88,7 @@
     <div class="container">
       <div class="section-header">
         <h2>Menyumuz</h2>
-        <p>İçkilərin üzərinə klikləyərək ölçü, süd növü və sirop seçə bilərsiniz</p>
+        <p>Hər məhsulun öz şəkli və ulduz reytinqi var; Milli Şirniyyatlar və digər kateqoriyalar üzrə seçə bilərsiniz</p>
       </div>
 
       <div class="menu-controls">
@@ -96,11 +99,12 @@
           <button class="filter-btn" data-category="frappuccino">Frappuccino®</button>
           <button class="filter-btn" data-category="tea">Çaylar &amp; Matcha</button>
           <button class="filter-btn" data-category="refreshers">Refreshers &amp; Digər</button>
+          <button class="filter-btn" data-category="national">Milli Şirniyyatlar</button>
           <button class="filter-btn" data-category="bakery">Un Məmulatları &amp; Şirniyyatlar</button>
           <button class="filter-btn" data-category="breakfast">Səhər Yeməkləri &amp; Sendviçlər</button>
           <button class="filter-btn" data-category="athome">Ev Üçün Qəhvə &amp; Aksesuarlar</button>
         </div>
-        <input type="text" id="searchInput" class="search-input" placeholder="Axtar: Latte, Matcha, Kruasan..." />
+        <input type="text" id="searchInput" class="search-input" placeholder="Axtar: Latte, Paxlava, Şəkərbura..." />
       </div>
 
       <div class="menu-grid" id="menuGrid"></div>
@@ -114,7 +118,7 @@
         <div class="quiz-info">
           <span class="badge">İnteraktiv Tövsiyə</span>
           <h2>Hansı məhsul tam sənlikdir?</h2>
-          <p>4 qısa suala cavab verin, zövqünüzə və vaxtınıza uyğun içkini və ya qəlyanaltını tapaq, bir kliklə səbətə əlavə edək.</p>
+          <p>4 qısa suala cavab verin, zövqünüzə və vaxtınıza uyğun içkini və ya milli şirniyyatı tapaq, bir kliklə səbətə əlavə edək.</p>
         </div>
         <div class="quiz-card" id="quizContainer"></div>
       </div>
@@ -125,16 +129,16 @@
   <section class="loyalty-section" id="loyalty">
     <div class="container loyalty-grid">
       <div class="loyalty-text">
-        <span class="badge">Xəzri Club</span>
+        <span class="badge">İnci Club</span>
         <h2>Hər sifarişdə bonus topla, endirim qazan!</h2>
         <p>
           Xərclədiyiniz hər <strong>1.00 ₼ = 10 Bonus Xal</strong> qazandırır.
           <strong>200 xala</strong> çatdıqda səbətdə <strong>5.00 ₼ endirim</strong> aktivləşir.
         </p>
         <ul class="about-list">
-          <li>✔ Brauzerdə avtomatik yadda saxlanılan rəqəmsal bonus kartı</li>
+          <li>✔ Bonus kartınız və istifadəçi məlumatlarınız yadda saxlanılır</li>
           <li>✔ 200 xalda Gümüş Üzv, 500 xalda Qızıl Üzv statusu</li>
-          <li>✔ Promo-kod dəstəyi: <strong>XEZRI10</strong> (10% endirim)</li>
+          <li>✔ Promo-kod dəstəyi: <strong>INCI10</strong> (10% endirim)</li>
         </ul>
       </div>
 
@@ -143,12 +147,11 @@
           <span class="brand-card-mark">
             <svg class="brand-mini-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" fill="none" aria-hidden="true">
               <rect width="64" height="64" rx="16" fill="#14110F"/>
-              <path d="M22 18c0-4 6-4 6-8M32 20c0-5 7-5 7-11M40 16c4 0 6-2 6-4" stroke="#C8A96E" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M16 26h26v9a13 13 0 0 1-13 13h0a13 13 0 0 1-13-13V26z" stroke="#F5EFE6" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M42 30h4a5.5 5.5 0 0 1 0 11h-4" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round"/>
-              <line x1="14" y1="53" x2="44" y2="53" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="30" cy="34" r="13" stroke="#F5EFE6" stroke-width="2.4"/>
+              <circle cx="33" cy="31" r="4" fill="#C8A96E"/>
+              <path d="M43 30h4.5a5.5 5.5 0 0 1 0 11H43" stroke="#F5EFE6" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
-            XƏZRİ CLUB CARD
+            İNCİ COFFE BONUS KART
           </span>
           <span class="tier-badge" id="tierBadge">Bürünc Üzv</span>
         </div>
@@ -170,41 +173,82 @@
   <section class="reservation-section" id="reservation">
     <div class="container res-grid">
       <div class="res-info">
-        <span class="badge">Öncədən Bron</span>
+        <span class="badge">Öncədən Bron • Toqquşmasız Sistem</span>
         <h2>Masanızı İndidən Rezerv Edin</h2>
-        <p>İş görüşməsi, dərs və ya dostlarla söhbət üçün sizə uyğun masanı əvvəlcədən ayırın.</p>
+        <p>Tarix və saat seçin, masanın nömrəsi və tutumuna baxın. Eyni tarix və saatda rezerv edilmiş masa 2-ci dəfə seçilmir.</p>
         <div class="zones">
-          <div class="zone-item">💻 <strong>Work Zone:</strong> Sürətli Wi-Fi və hər masada elektrik yuvası</div>
-          <div class="zone-item">🌿 <strong>Terras:</strong> Açıq hava və şəhər ab-havası</div>
-          <div class="zone-item">🛋️ <strong>Lounge:</strong> Rahat oturacaqlar və sakit atmosfer</div>
+          <div class="zone-item">🪑 <strong>Masa #1 (2 nəfərlik)</strong> • <strong>Masa #2 (2 nəfərlik)</strong> — Work Zone</div>
+          <div class="zone-item">🛋️ <strong>Masa #3 (4 nəfərlik)</strong> • <strong>Masa #4 (4 nəfərlik)</strong> — Lounge</div>
+          <div class="zone-item">🌿 <strong>Masa #5 (6 nəfərlik)</strong> • <strong>Masa #6 (8 nəfərlik)</strong> — Terras</div>
         </div>
+        <div id="inciReservationsList" style="margin-top: 16px;"></div>
       </div>
 
-      <form class="res-form" id="reservationForm">
-        <h3>Rezervasiya Formu</h3>
+      <form class="res-form" id="inciReservationForm">
+        <h3>İnci Coffe Masa Rezervasiyası</h3>
         <div class="form-row">
-          <input type="text" id="resName" placeholder="Ad və Soyad" required />
-          <input type="tel" id="resPhone" placeholder="Telefon (+994...)" required />
+          <div>
+            <label for="inciResDate" style="display:block; font-size:0.85rem; margin-bottom:4px;">Tarix seçin</label>
+            <input type="date" id="inciResDate" required />
+          </div>
+          <div>
+            <label for="inciResTime" style="display:block; font-size:0.85rem; margin-bottom:4px;">Saat seçin</label>
+            <select id="inciResTime" required>
+              <option value="10:00 - 12:00">10:00 - 12:00</option>
+              <option value="12:00 - 14:00">12:00 - 14:00</option>
+              <option value="14:00 - 16:00">14:00 - 16:00</option>
+              <option value="16:00 - 18:00">16:00 - 18:00</option>
+              <option value="18:00 - 20:00">18:00 - 20:00</option>
+              <option value="20:00 - 22:00">20:00 - 22:00</option>
+            </select>
+          </div>
         </div>
+
+        <div style="margin-bottom: 12px;">
+          <label style="display:block; font-size:0.85rem; margin-bottom:6px;">Masa seçin (Nömrə və Tutum)</label>
+          <div id="inciTableSelector" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px;"></div>
+        </div>
+
         <div class="form-row">
-          <input type="date" id="resDate" required />
-          <input type="time" id="resTime" required />
+          <input type="text" id="inciResName" placeholder="Ad və Soyad" required />
+          <input type="text" id="inciResPhone" placeholder="Telefon və ya E-poçt (təsdiq üçün)" required />
         </div>
-        <div class="form-row">
-          <select id="resGuests">
-            <option value="1 nəfər">1 nəfər</option>
-            <option value="2 nəfər" selected>2 nəfər</option>
-            <option value="4 nəfər">4 nəfər</option>
-            <option value="6+ nəfər">6+ nəfər</option>
-          </select>
-          <select id="resZone">
-            <option value="Work Zone">Work Zone</option>
-            <option value="Lounge">Lounge</option>
-            <option value="Terras">Terras</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">Masanı Təsdiqlə</button>
+        <button type="submit" class="btn btn-primary btn-full">Masanı Təsdiqlə və Müştəriyə Göndər</button>
+        <div id="inciResConfirmMsg" style="margin-top: 10px; font-size: 0.9rem;"></div>
       </form>
+    </div>
+  </section>
+
+  <!-- Çatdırılma Şərtləri və Xəritədə Kuryer İzləmə -->
+  <section class="quiz-section" id="courier-tracker">
+    <div class="container">
+      <div class="section-header">
+        <h2>Çatdırılma Şərtləri &amp; Kuryeri Xəritədə İzlə</h2>
+        <p>25.00 ₼ və üzəri sifarişlərdə çatdırılma <strong>PULSUZDUR</strong>; 25.00 ₼-dən aşağı sifarişlərdə <strong>3.00 ₼</strong>-dir.</p>
+      </div>
+      <div class="quiz-box" style="display:block;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong>Kuryer Vəziyyəti:</strong> <span id="inciCourierStatus">Gözləmədə</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" id="startInciCourierBtn">Kuryeri İzlə</button>
+            <button type="button" class="btn btn-outline" id="stopInciCourierBtn">Dayandır</button>
+          </div>
+        </div>
+        <div id="inciCourierMap" style="height: 280px; width: 100%; border-radius: 12px; z-index: 1;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tez-tez Verilən Suallar (FAQ) -->
+  <section class="menu-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tez-tez Verilən Suallar (FAQ)</h2>
+        <p>Çatdırılma, rezervasiya, milli şirniyyatlar və bonus kart barədə qısa cavablar</p>
+      </div>
+      <div id="inciFaqContainer" style="display:grid; gap:10px;"></div>
     </div>
   </section>
 
@@ -212,34 +256,39 @@
   <footer class="footer" id="contact">
     <div class="container footer-grid">
       <div class="footer-brand-block">
-        <svg class="brand-emblem-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="180" height="180" fill="none" aria-label="XƏZRİ DƏM BAKI RESERVE Emblem">
+        <svg class="brand-emblem-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="180" height="180" fill="none" aria-label="İNCİ COFFE BAKI RESERVE Emblem">
           <circle cx="120" cy="120" r="108" stroke="#C8A96E" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.65"/>
           <circle cx="120" cy="120" r="98" stroke="#C8A96E" stroke-width="2"/>
-          <path d="M104 60c0-7 10-7 10-14" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M120 63c0-9 12-9 12-18" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M134 58c7 0 10-4 10-7" stroke="#C8A96E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M108 60c0-7 10-7 10-14" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M124 63c0-9 12-9 12-18" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
           <path d="M96 72h48v14a24 24 0 0 1-24 24h0a24 24 0 0 1-24-24V72z" stroke="#F5EFE6" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="120" cy="87" r="6" fill="#C8A96E"/>
           <path d="M144 78h7a8 8 0 0 1 0 16h-7" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M88 116h64" stroke="#C8A96E" stroke-width="2.2" stroke-linecap="round"/>
-          <text x="120" y="150" text-anchor="middle" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" letter-spacing="4">XƏZRİ DƏM</text>
+          <text x="120" y="150" text-anchor="middle" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" letter-spacing="3.5">İNCİ COFFE</text>
           <line x1="74" y1="162" x2="166" y2="162" stroke="#C8A96E" stroke-width="1.1" opacity="0.75"/>
           <text x="120" y="180" text-anchor="middle" fill="#C8A96E" font-family="Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing="3.8">BAKI • RESERVE</text>
         </svg>
-        <p>Specialty kofe, təzə desertlər və rahat atmosfer.</p>
+        <p>Specialty kofe, milli şirniyyatlar və rahat atmosfer.</p>
       </div>
       <div>
         <h4>Ünvan və İş Saatları</h4>
         <p>📍 Ünvan: Təbriz küç., 98, Bakı 1001, Azərbaycan</p>
         <p>🕒 Hər gün: 08:00 – 23:30</p>
+        <p>🚚 Çatdırılma: 25 ₼+ Pulsuz / 25 ₼-dən aşağı 3.00 ₼</p>
       </div>
       <div>
-        <h4>Əlaqə</h4>
+        <h4>Əlaqə və Sosial Şəbəkə</h4>
         <p>📞 +994 51 588 12 50</p>
-        <p>📧 info@xezridem.az</p>
+        <p>📧 info@incicoffe.az</p>
+        <p>
+          <a href="https://wa.me/994515881250?text=Salam%20%C4%B0nci%20Coffe!" target="_blank" rel="noopener">💬 WhatsApp</a> •
+          <a href="https://www.instagram.com/inci.coffee/" target="_blank" rel="noopener">📸 Instagram (@inci.coffee)</a>
+        </p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Xəzri &amp; Dəm. Bütün hüquqlar qorunur.</p>
+      <p>© 2026 İnci Coffe. Bütün hüquqlar qorunur.</p>
     </div>
   </footer>
 
@@ -296,7 +345,7 @@
   <div class="modal-overlay" id="historyModal">
     <div class="modal-box">
       <button class="close-modal" id="closeHistoryModal" aria-label="Bağla">✕</button>
-      <h3>📜 Sifariş Tarixçəniz və Status</h3>
+      <h3>📜 Sifariş Tarixçəniz, Nömrəsi və Günün Mesajı</h3>
       <div id="historyList" class="history-list"></div>
     </div>
   </div>
@@ -313,7 +362,7 @@
 
     <form class="checkout-form" id="checkoutForm">
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="Promo-kod (məs: XEZRI10)" />
+        <input type="text" id="promoInput" placeholder="Promo-kod (məs: INCI10)" />
         <button type="button" id="applyPromoBtn" class="btn-small">Tətbiq et</button>
       </div>
 
@@ -344,6 +393,182 @@
   <!-- Toast Bildiriş -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const RES_KEY = "inci_coffe_reservations_v1";
+      const TABLES = [
+        { id: "T1", label: "Masa #1", seats: 2 },
+        { id: "T2", label: "Masa #2", seats: 2 },
+        { id: "T3", label: "Masa #3", seats: 4 },
+        { id: "T4", label: "Masa #4", seats: 4 },
+        { id: "T5", label: "Masa #5", seats: 6 },
+        { id: "T6", label: "Masa #6", seats: 8 }
+      ];
+      let selectedTable = null;
+
+      function getReservations() {
+        try { return JSON.parse(localStorage.getItem(RES_KEY) || "[]"); } catch { return []; }
+      }
+      function saveReservations(list) {
+        localStorage.setItem(RES_KEY, JSON.stringify(list));
+      }
+
+      const dateEl = document.getElementById("inciResDate");
+      const timeEl = document.getElementById("inciResTime");
+      if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().split("T")[0];
+
+      function renderInciTables() {
+        const selector = document.getElementById("inciTableSelector");
+        if (!selector || !dateEl || !timeEl) return;
+        const list = getReservations();
+        const takenIds = list
+          .filter(r => r.date === dateEl.value && r.time === timeEl.value)
+          .map(r => r.tableId);
+
+        if (selectedTable && takenIds.includes(selectedTable)) selectedTable = null;
+
+        selector.innerHTML = TABLES.map(t => {
+          const isTaken = takenIds.includes(t.id);
+          const isPicked = selectedTable === t.id && !isTaken;
+          return `
+            <button type="button"
+              ${isTaken ? "disabled" : ""}
+              data-table="${t.id}"
+              style="padding:8px; border-radius:10px; border:1px solid ${isPicked ? "#d4a373" : isTaken ? "#ff6b6b" : "rgba(255,255,255,0.2)"}; opacity:${isTaken ? "0.45" : "1"}; cursor:${isTaken ? "not-allowed" : "pointer"}; text-align:left; background:rgba(255,255,255,0.03); color:inherit;">
+              <div><strong>${t.label}</strong> (${t.seats} nəf.)</div>
+              <small>${isTaken ? "Tutulub" : isPicked ? "Seçildi ✓" : "Boşdur"}</small>
+            </button>
+          `;
+        }).join("");
+
+        selector.querySelectorAll("button[data-table]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedTable = btn.getAttribute("data-table");
+            renderInciTables();
+          });
+        });
+      }
+
+      function renderInciReservationsList() {
+        const box = document.getElementById("inciReservationsList");
+        if (!box) return;
+        const list = getReservations();
+        if (!list.length) {
+          box.innerHTML = `<p style="opacity:0.8; font-size:0.9rem;">Hələ rezervasiya yoxdur.</p>`;
+          return;
+        }
+        box.innerHTML = `<strong>Təsdiqlənmiş Rezervasiyalar:</strong>` + list.slice(0, 5).map(r => `
+          <div style="margin-top:8px; padding:8px 10px; border-radius:8px; border:1px solid rgba(212,163,115,0.25); font-size:0.88rem;">
+            <strong>${r.tableLabel} (${r.seats} nəfərlik)</strong> — ${r.date} | ${r.time}<br>
+            <span>Müştəri: ${r.name} (${r.phone}) — Təsdiq göndərildi ✓</span>
+          </div>
+        `).join("");
+      }
+
+      if (dateEl) dateEl.addEventListener("change", renderInciTables);
+      if (timeEl) timeEl.addEventListener("change", renderInciTables);
+
+      const resForm = document.getElementById("inciReservationForm");
+      if (resForm) {
+        resForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const msgBox = document.getElementById("inciResConfirmMsg");
+          if (!selectedTable) {
+            if (msgBox) msgBox.innerHTML = `<span style="color:#ff6b6b;">Zəhmət olmasa boş masa seçin.</span>`;
+            return;
+          }
+          const list = getReservations();
+          if (list.some(r => r.date === dateEl.value && r.time === timeEl.value && r.tableId === selectedTable)) {
+            renderInciTables();
+            if (msgBox) msgBox.innerHTML = `<span style="color:#ff6b6b;">Bu masa artıq seçilmiş vaxtda tutulub!</span>`;
+            return;
+          }
+          const tableObj = TABLES.find(t => t.id === selectedTable);
+          const name = document.getElementById("inciResName").value.trim();
+          const phone = document.getElementById("inciResPhone").value.trim();
+          list.unshift({
+            date: dateEl.value,
+            time: timeEl.value,
+            tableId: tableObj.id,
+            tableLabel: tableObj.label,
+            seats: tableObj.seats,
+            name,
+            phone
+          });
+          saveReservations(list);
+          selectedTable = null;
+          renderInciTables();
+          renderInciReservationsList();
+          resForm.reset();
+          dateEl.value = new Date().toISOString().split("T")[0];
+          if (msgBox) {
+            msgBox.innerHTML = `<span style="color:#4ade80;">✓ ${tableObj.label} (${tableObj.seats} nəfərlik) rezerv olundu və məlumat ${name} (${phone}) müştəriyə göndərildi!</span>`;
+          }
+        });
+      }
+
+      const FAQS = [
+        { q: "Çatdırılma pulsuzdurmu?", a: "25.00 ₼ və yuxarı sifarişlərdə çatdırılma pulsuzdur; 25.00 ₼-dən aşağı sifarişlərdə 3.00 ₼-dir." },
+        { q: "Eyni masanı başqa biri seçə bilərmi?", a: "Xeyr, eyni tarix və saat intervalında rezerv edilmiş masa bloklanır və 2-ci dəfə seçilmir." },
+        { q: "Milli şirniyyatlara necə baxa bilərəm?", a: "Menyu bölməsində 'Milli Şirniyyatlar' düyməsinə klikləyərək paxlava, şəkərbura, qoğal, badambura və şəkər çörəyi çeşidlərini görə bilərsiniz." },
+        { q: "Sifarişdən sonra nə gəlir?", a: "Sifariş təsdiqləndikdə unikal sifariş nömrəsi (IC-XXXXX), admin bildirişi və 'Günün mesajı' təqdim olunur." }
+      ];
+      const faqContainer = document.getElementById("inciFaqContainer");
+      if (faqContainer) {
+        faqContainer.innerHTML = FAQS.map(item => `
+          <details style="border:1px solid rgba(212,163,115,0.25); border-radius:10px; padding:12px 14px; background:rgba(255,255,255,0.02);">
+            <summary style="cursor:pointer; font-weight:600;">${item.q}</summary>
+            <p style="margin-top:8px; opacity:0.88;">${item.a}</p>
+          </details>
+        `).join("");
+      }
+
+      let inciMap, inciMarker, inciTimer = null, stepIdx = 0;
+      const points = [
+        [40.4093, 49.8671],
+        [40.4135, 49.8580],
+        [40.4180, 49.8490],
+        [40.4225, 49.8400]
+      ];
+      window.addEventListener("load", () => {
+        if (window.L && document.getElementById("inciCourierMap")) {
+          inciMap = L.map("inciCourierMap").setView(points[0], 13);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(inciMap);
+          L.polyline(points, { color: "#d4a373", weight: 4 }).addTo(inciMap);
+          inciMarker = L.marker(points[0]).addTo(inciMap).bindPopup("İnci Coffe Kuryeri");
+        }
+        renderInciTables();
+        renderInciReservationsList();
+      });
+
+      const startBtn = document.getElementById("startInciCourierBtn");
+      const stopBtn = document.getElementById("stopInciCourierBtn");
+      const statusEl = document.getElementById("inciCourierStatus");
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          if (!inciMap || !inciMarker) return;
+          clearInterval(inciTimer);
+          stepIdx = 0;
+          if (statusEl) statusEl.textContent = "Kuryer yoldadır (xəritədə izlənir)";
+          inciTimer = setInterval(() => {
+            stepIdx = (stepIdx + 1) % points.length;
+            inciMarker.setLatLng(points[stepIdx]);
+            inciMap.panTo(points[stepIdx]);
+            if (stepIdx === points.length - 1 && statusEl) {
+              statusEl.textContent = "Kuryer ünvana çatdı ✓";
+            }
+          }, 1800);
+        });
+      }
+      if (stopBtn) {
+        stopBtn.addEventListener("click", () => {
+          clearInterval(inciTimer);
+          if (statusEl) statusEl.textContent = "İzləmə dayandırıldı";
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
